@@ -24,14 +24,14 @@ header .o{width:52px;padding:8px}
 header .o svg{width:100%;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
 header .o:hover svg{transform:rotate(180deg)}
 
-.hero{height:100svh;min-height:560px;position:relative;overflow:hidden;background:var(--vino);color:var(--gris)}
+.hero{height:100svh;min-height:560px;position:relative;overflow:hidden;background:var(--azul);color:var(--vino)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .txt{position:absolute;left:var(--g);right:var(--g);bottom:calc(var(--paso) + 28px);display:flex;justify-content:space-between;align-items:end;gap:20px;pointer-events:none}
 .hero p{font-size:clamp(19px,1.9vw,27px);line-height:1.25;max-width:24ch;font-weight:500}
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:end}
 .hero .acts>*{pointer-events:auto}
-.hero .btn{background:var(--azul);color:var(--vino)}
-.hero .btn+.btn{background:var(--gris)}
+.hero .btn{background:var(--vino);color:var(--gris)}
+.hero .btn+.btn{background:#F1F3F0;color:var(--vino)}
 
 .sec{position:relative;margin-top:calc(var(--paso)*-1);clip-path:polygon(0 var(--paso),50% var(--paso),50% 0,100% 0,100% 100%,0 100%)}
 .pad{padding:calc(var(--paso) + clamp(64px,9vw,130px)) var(--g) calc(var(--paso) + clamp(64px,9vw,130px))}

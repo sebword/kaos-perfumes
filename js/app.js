@@ -10,7 +10,7 @@ const lim = (x,a,b) => Math.min(b,Math.max(a,x));
 document.querySelectorAll('[data-cut]').forEach(e=>{const t=e.textContent;e.className='cut';e.innerHTML=`<b>${t}</b><i aria-hidden="true">${t}</i>`});
 
 /* ---------- Satín: una sola tela, teñida con los colores de la marca ---------- */
-const TELA={vino:['#120201','#3a0d0a','#8f4238'],perla:['#aab1a8','#d3d8d1','#ffffff'],cafe:['#2b2019','#544437','#8a735f'],azul:['#527f91','#73A1B2','#c3dde5'],noche:['#0d0201','#2b0907','#6b2820']};
+const TELA={mar:['#467284','#6f9dae','#a3c6d2'],vino:['#120201','#3a0d0a','#8f4238'],perla:['#aab1a8','#d3d8d1','#ffffff'],cafe:['#2b2019','#544437','#8a735f'],azul:['#527f91','#73A1B2','#c3dde5'],noche:['#0d0201','#2b0907','#6b2820']};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
 const gc=document.createElement('canvas'),gl=gc.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});let U=null;
 if(gl){
@@ -41,9 +41,9 @@ const foto=(w,h,tela,s)=>satin(w,h,tela,0,s)?gc.toDataURL('image/jpeg',.88):'';
 
 /* ---------- Portada: cortar el logo ---------- */
 const cv=$('.hero canvas'), cx=cv.getContext('2d');
-const shapes=[...LOGO.kas.map(d=>[new Path2D(d),'#D0D5CE']),...LOGO.per.map(d=>[new Path2D(d),'#D0D5CE']),...LOGO.o.map(d=>[new Path2D(d),'#73A1B2'])];
+const shapes=[...LOGO.kas.map(d=>[new Path2D(d),'#F1F3F0']),...LOGO.per.map(d=>[new Path2D(d),'#290907']),...LOGO.o.map(d=>[new Path2D(d),'#290907'])];
 const tela=document.createElement('canvas'),tx=tela.getContext('2d');let lista=false,seg=0;
-function tejer(){const e=Math.min(1,900/Math.max(W,H));if(satin(W*e,H*e,'vino',seg,.4)){if(tela.width!==gc.width||tela.height!==gc.height){tela.width=gc.width;tela.height=gc.height}tx.drawImage(gc,0,0);lista=true}}
+function tejer(){const e=Math.min(1,900/Math.max(W,H));if(satin(W*e,H*e,'mar',seg,.4)){if(tela.width!==gc.width||tela.height!==gc.height){tela.width=gc.width;tela.height=gc.height}tx.drawImage(gc,0,0);lista=true}}
 let W,H,M,pieces=[],raf=0,cuts=0;
 const whole=()=>[{p:[[-3*W,-3*H],[4*W,-3*H],[4*W,4*H],[-3*W,4*H]],x:0,y:0,tx:0,ty:0}];
 function size(ya){
@@ -55,7 +55,7 @@ function size(ya){
  pieces=whole();cuts=0;tejer();draw();
 }
 function draw(){
- const {d,k,tall}=M;cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#290907';cx.fillRect(0,0,W,H);
+ const {d,k,tall}=M;cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#73A1B2';cx.fillRect(0,0,W,H);
  for(const q of pieces){
   cx.save();cx.translate(q.x,q.y);cx.beginPath();q.p.forEach((a,i)=>i?cx.lineTo(...a):cx.moveTo(...a));cx.closePath();cx.clip();
   if(lista)cx.drawImage(tela,-W*.12,-H*.12,W*1.24,H*1.24);
@@ -144,7 +144,7 @@ addEventListener('pointermove',e=>{if(!dedo)return;const dx=e.clientX-dedo.x;if(
 const soltar=e=>{if(!dedo)return;const dx=e.clientX-dedo.x,d=dedo;dedo=null;if(d.va)ir(e.type==='pointerup'&&Math.abs(dx)>40?Math.round(d.p)-Math.sign(dx):Math.round(d.p))};
 addEventListener('pointerup',soltar);addEventListener('pointercancel',soltar);
 const hd=$('header');
-function tono(){const y=scrollY+40,a=$('#inventario').offsetTop,b=$('#pedido').offsetTop;let c=y>=a+30&&y<b+30;
+function tono(){const y=scrollY+40,a=$('#inventario').offsetTop,b=$('#pedido').offsetTop;let c=y<sec.offsetTop+30||y>=a+30&&y<b+30;
  if(!c&&y>=sec.offsetTop+30&&y<a+30)c=F[cerca].ink==='#290907';hd.classList.toggle('claro',c)}
 let vel=0,last=scrollY,sr=0;
 function loop(){
@@ -156,7 +156,7 @@ function loop(){
 addEventListener('scroll',()=>{sr=sr||requestAnimationFrame(loop)},{passive:true});
 addEventListener('resize',()=>{size();build();scene();tono()});
 $('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)ir(+b.dataset.go)};
-build();scene();document.fonts.ready.then(()=>{build();scene()});
+build();scene();tono();document.fonts.ready.then(()=>{build();scene()});
 
 /* ---------- Inventario: búsqueda y filtros ---------- */
 const fr=p=>`<svg viewBox="0 0 320 520" aria-hidden="true" style="--l:${LIQ[p.fam]}"><use href="#b${p.fr}" width="320" height="520"/></svg>`;
